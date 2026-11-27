@@ -12,9 +12,9 @@ define users::setup($hash) {
   }
   */
 
-  #if( has_key($hash[$name], 'purge_ssh_keys') and has_key($hash[$name], 'home') ) {
-  if( has_key($hash[$name], 'purge_ssh_keys')  ) {
-    if( has_key($hash[$name], 'home') ) {
+  #if( 'purge_ssh_keys' in $hash[$name] and 'home' in $hash[$name] ) {
+  if( 'purge_ssh_keys' in $hash[$name] ) {
+    if( 'home' in $hash[$name] ) {
       #notice ("JTM::purge_ssh_keys and home true")
       $purge_keys = $hash[$name]['purge_ssh_keys']
       #notify { "purge_ssh_keys true": withpath => true, }
@@ -65,7 +65,7 @@ define users::setup($hash) {
   
     if($hash[$name]['ssh_authorized_keys']) {
       $_sshkey = $hash[$name]['ssh_authorized_keys']
-      if(is_hash($_sshkey)) {
+      if($_sshkey =~ Hash) {
         $_sshkeys = keys($_sshkey)
           users::ssh_authorized_keys {
             $_sshkeys:
