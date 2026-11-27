@@ -13,8 +13,8 @@ define users::setup($hash) {
   */
 
   #if( has_key($hash[$name], 'purge_ssh_keys') and has_key($hash[$name], 'home') ) {
-  if( $hash[$name].keys.any |$k| { $k =~ /\Apurge_ssh_keys\z/ } ) {
-    if( $hash[$name].keys.any |$k| { $k =~ /\Ahome\z/ } ) {
+  if( $hash[$name].keys.any |$k| { $k =~ Pattern[/\Apurge_ssh_keys\z/] } ) {
+    if( $hash[$name].keys.any |$k| { $k =~ Pattern[/\Ahome\z/] } ) {
       #notice ("JTM::purge_ssh_keys and home true")
       $purge_keys = $hash[$name]['purge_ssh_keys']
       #notify { "purge_ssh_keys true": withpath => true, }
